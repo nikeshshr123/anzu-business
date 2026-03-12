@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classy Collection by Anju – Elegant Fashion Nepal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --gold: #c9a96e;
+    --gold-light: #e8d5b0;
+    --gold-pale: #faf5ec;
+    --white: #fefefe;
+    --cream: #f7f1e8;
+    --charcoal: #2c2c2c;
+    --mid: #6b6b6b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* ── LOADER ── */
+  #loader {
+    position: fixed; inset: 0; z-index: 9999;
+    background: var(--black);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+  #loader.hide { opacity: 0; visibility: hidden; }
+  .loader-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  .loader-line {
+    width: 0; height: 1px; background: var(--gold);
+    margin-top: 1rem;
+    animation: grow 1.8s ease forwards;
+  }
+  @keyframes grow { to { width: 180px; } }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.2rem 4vw;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,169,110,0.2);
+    transition: all 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--gold);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+  }
+  .nav-logo span { font-style: italic; font-weight: 300; color: var(--gold-light); }
+  .nav-links {
+    display: flex; gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cart {
+    background: var(--gold);
+    color: var(--black);
+    border: none; cursor: pointer;
+    padding: 0.5rem 1.4rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: background 0.3s;
+    position: relative;
+  }
+  .nav-cart:hover { background: var(--gold-light); }
+  .cart-count {
+    position: absolute; top: -6px; right: -6px;
+    background: #e74c3c; color: white;
+    border-radius: 50%; width: 18px; height: 18px;
+    font-size: 0.65rem; display: flex; align-items: center; justify-content: center;
+    font-weight: 600;
+  }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 1px; background: var(--gold); display: block; transition: 0.3s; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: var(--black);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding-top: 80px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 70% 50%, rgba(201,169,110,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,169,110,0.05) 0%, transparent 60%);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(201,169,110,0.03) 40px,
+      rgba(201,169,110,0.03) 41px
+    );
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 4vw;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .hero-text { animation: slideUp 1s ease 0.5s both; }
+  @keyframes slideUp { from{opacity:0;transform:translateY(40px)} to{opacity:1;transform:translateY(0)} }
+
+  .hero-tag {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    padding: 0.4rem 1.2rem;
+    margin-bottom: 2rem;
+  }
+  .hero-h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+  }
+  .hero-h1 em { color: var(--gold); font-style: italic; display: block; }
+  .hero-sub {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.9rem;
+    font-weight: 300;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    max-width: 400px;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-gold {
+    background: var(--gold);
+    color: var(--black);
+    padding: 0.9rem 2.5rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none; cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 0.9rem 2.5rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-outline:hover { background: var(--gold); color: var(--black); }
+
+  .hero-visual {
+    animation: slideUp 1s ease 0.8s both;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .hero-card {
+    background: rgba(201,169,110,0.08);
+    border: 1px solid rgba(201,169,110,0.25);
+    padding: 3rem 2.5rem;
+    text-align: center;
+    position: relative;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute; top: 12px; left: 12px; right: 12px; bottom: 12px;
+    border: 1px solid rgba(201,169,110,0.15);
+    pointer-events: none;
+  }
+  .hero-card-icon {
+    font-size: 4rem; margin-bottom: 1rem;
+  }
+  .hero-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .hero-card-sub {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+  }
+  .hero-stats {
+    display: flex; gap: 2rem; margin-top: 2rem;
+    justify-content: center;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; color: var(--gold); display: block;
+  }
+  .hero-stat-label {
+    font-size: 0.65rem; color: rgba(255,255,255,0.4);
+    letter-spacing: 0.15em; text-transform: uppercase;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-bar {
+    background: var(--gold);
+    padding: 0.75rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-track {
+    display: inline-block;
+    animation: marquee 20s linear infinite;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--black);
+  }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  .marquee-track span { margin: 0 3rem; }
+  .marquee-dot { display: inline-block; width: 4px; height: 4px; background: var(--black); border-radius: 50%; vertical-align: middle; }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 4vw; }
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .max-w { max-width: 1200px; margin: 0 auto; }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--cream);
+  }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .about-visual {
+    position: relative;
+    height: 500px;
+  }
+  .about-box {
+    position: absolute;
+    background: var(--black);
+    border: 1px solid rgba(201,169,110,0.3);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 2rem;
+  }
+  .about-box-1 { top: 0; left: 0; width: 60%; height: 70%; }
+  .about-box-2 { bottom: 0; right: 0; width: 55%; height: 55%; background: var(--gold); }
+  .about-box-icon { font-size: 3rem; margin-bottom: 1rem; }
+  .about-box-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+  }
+  .about-box-2 .about-box-text { color: var(--black); }
+  .about-box-sub { font-size: 0.75rem; color: rgba(255,255,255,0.5); margin-top: 0.3rem; }
+  .about-box-2 .about-box-sub { color: rgba(0,0,0,0.6); }
+
+  .about-desc { color: var(--mid); line-height: 1.9; font-weight: 300; margin-bottom: 2rem; }
+  .about-features { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem; }
+  .about-features li {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.85rem; color: var(--charcoal);
+  }
+  .about-features li::before { content: '◆'; color: var(--gold); font-size: 0.5rem; }
+
+  /* ── PRODUCTS ── */
+  #products { background: var(--white); }
+  .filter-tabs {
+    display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 3rem;
+  }
+  .filter-tab {
+    padding: 0.5rem 1.5rem;
+    border: 1px solid rgba(0,0,0,0.15);
+    background: transparent;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s;
+    color: var(--charcoal);
+  }
+  .filter-tab.active, .filter-tab:hover {
+    background: var(--black);
+    color: var(--gold);
+    border-color: var(--black);
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 2rem;
+  }
+
+  .product-card {
+    background: var(--white);
+    border: 1px solid rgba(0,0,0,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+  .product-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.1); }
+  .product-img {
+    aspect-ratio: 3/4;
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s;
+  }
+  .product-card:hover .product-img img { transform: scale(1.05); }
+  .product-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--black);
+    color: var(--gold);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.7rem;
+  }
+  .product-info { padding: 1.25rem; }
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 500;
+    margin-bottom: 0.3rem;
+  }
+  .product-cat {
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .product-desc { font-size: 0.8rem; color: var(--mid); line-height: 1.6; margin-bottom: 1rem; }
+  .product-footer { display: flex; align-items: center; justify-content: space-between; }
+  .product-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; color: var(--black); font-weight: 600;
+  }
+  .product-price small { font-family: 'Jost', sans-serif; font-size: 0.7rem; font-weight: 300; color: var(--mid); }
+  .add-cart-btn {
+    background: var(--black); color: var(--gold);
+    border: none; cursor: pointer;
+    padding: 0.55rem 1rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.25s;
+    font-family: 'Jost', sans-serif;
+  }
+  .add-cart-btn:hover { background: var(--gold); color: var(--black); }
+
+  /* ── HOW TO ORDER ── */
+  #how-to-order { background: var(--black); color: var(--white); }
+  #how-to-order .section-title { color: var(--white); }
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;
+    margin-top: 3rem;
+  }
+  .step-card {
+    border: 1px solid rgba(201,169,110,0.2);
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    position: relative;
+    transition: border-color 0.3s;
+  }
+  .step-card:hover { border-color: var(--gold); }
+  .step-num {
+    position: absolute; top: -1px; right: -1px;
+    background: var(--gold);
+    color: var(--black);
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 600;
+  }
+  .step-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+  .step-desc { font-size: 0.8rem; color: rgba(255,255,255,0.5); line-height: 1.7; }
+
+  /* ── PAYMENT ── */
+  #payment { background: var(--cream); }
+  .payment-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+    margin-top: 3rem;
+  }
+  .payment-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; margin-bottom: 1rem;
+  }
+  .payment-info p { color: var(--mid); line-height: 1.8; font-size: 0.9rem; margin-bottom: 1.5rem; }
+  .esewa-badge {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    background: #60bb46;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+  .esewa-icon { font-size: 1.4rem; }
+  .payment-details {
+    background: white;
+    border: 1px solid rgba(0,0,0,0.08);
+    padding: 1.5rem;
+  }
+  .payment-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    font-size: 0.85rem;
+  }
+  .payment-row:last-child { border-bottom: none; }
+  .payment-row label { color: var(--mid); font-weight: 300; }
+  .payment-row value { font-weight: 500; color: var(--black); }
+
+  .qr-section {
+    text-align: center;
+    background: white;
+    border: 1px solid rgba(0,0,0,0.08);
+    padding: 2.5rem;
+  }
+  .qr-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; margin-bottom: 0.5rem;
+    color: #60bb46;
+  }
+  .qr-placeholder {
+    width: 180px; height: 180px;
+    margin: 1.5rem auto;
+    background: var(--black);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .qr-placeholder img {
+    width: 100%; height: 100%; object-fit: contain;
+  }
+  .qr-pattern {
+    display: grid; grid-template-columns: repeat(9, 1fr); gap: 2px;
+    padding: 12px;
+    width: 100%; height: 100%;
+  }
+  .qr-cell { background: white; border-radius: 1px; }
+  .qr-cell.dark { background: transparent; }
+  .qr-sub { font-size: 0.75rem; color: var(--mid); margin-top: 0.5rem; line-height: 1.6; }
+  .qr-upload-note {
+    background: rgba(96,187,70,0.1);
+    border: 1px dashed #60bb46;
+    padding: 0.75rem;
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    color: #3a8a2a;
+    border-radius: 2px;
+  }
+
+  /* ── ORDER FORM ── */
+  #order { background: var(--white); }
+  .order-grid {
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; margin-top: 3rem;
+  }
+  .order-summary {
+    background: var(--black);
+    padding: 2.5rem;
+    color: white;
+    height: fit-content;
+    position: sticky; top: 100px;
+  }
+  .order-summary h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(201,169,110,0.2);
+  }
+  .cart-items { margin-bottom: 1.5rem; }
+  .cart-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.85rem;
+  }
+  .cart-item-name { color: rgba(255,255,255,0.8); }
+  .cart-item-price { color: var(--gold); }
+  .cart-item-remove {
+    background: none; border: none; color: rgba(255,255,255,0.3);
+    cursor: pointer; font-size: 1rem; padding: 0 0.25rem;
+  }
+  .cart-item-remove:hover { color: #e74c3c; }
+  .cart-empty { text-align: center; color: rgba(255,255,255,0.3); font-size: 0.85rem; padding: 2rem 0; }
+  .order-total {
+    border-top: 1px solid rgba(201,169,110,0.3);
+    padding-top: 1rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    display: flex; justify-content: space-between;
+  }
+
+  .order-form { }
+  .form-group { margin-bottom: 1.5rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 0.5rem;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border: 1px solid rgba(0,0,0,0.15);
+    background: var(--white);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.9rem;
+    color: var(--black);
+    outline: none;
+    transition: border-color 0.25s;
+    -webkit-appearance: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--gold); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+  .submit-btn {
+    width: 100%;
+    background: var(--gold);
+    color: var(--black);
+    border: none; cursor: pointer;
+    padding: 1.1rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    margin-top: 1rem;
+  }
+  .submit-btn:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* ── GALLERY ── */
+  #gallery { background: var(--black); }
+  #gallery .section-title { color: white; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 250px 250px;
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+  .gallery-item {
+    background: #1a1a1a;
+    border: 1px solid rgba(201,169,110,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+    overflow: hidden;
+    transition: border-color 0.3s;
+    cursor: pointer;
+    position: relative;
+  }
+  .gallery-item:hover { border-color: var(--gold); }
+  .gallery-item:first-child { grid-row: span 2; }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: rgba(201,169,110,0.15);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem;
+    color: white;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+  /* ── INSTAGRAM ── */
+  #instagram { background: var(--cream); text-align: center; }
+  .insta-handle {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    color: white;
+    padding: 0.75rem 2rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    margin-top: 1.5rem;
+    transition: opacity 0.3s;
+  }
+  .insta-handle:hover { opacity: 0.85; }
+  .insta-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.5rem;
+    margin: 2rem 0;
+  }
+  .insta-item {
+    aspect-ratio: 1;
+    background: #e8d5b0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    border: 1px solid rgba(0,0,0,0.08);
+    overflow: hidden;
+    transition: transform 0.3s;
+    cursor: pointer;
+  }
+  .insta-item:hover { transform: scale(1.05); z-index: 2; }
+  .insta-item img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--white); }
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;
+    margin-top: 3rem;
+  }
+  .testimonial-card {
+    border: 1px solid rgba(0,0,0,0.08);
+    padding: 2rem;
+    transition: border-color 0.3s;
+  }
+  .testimonial-card:hover { border-color: var(--gold); }
+  .testimonial-stars { color: var(--gold); font-size: 0.8rem; margin-bottom: 1rem; letter-spacing: 0.1em; }
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--charcoal);
+    margin-bottom: 1.5rem;
+  }
+  .testimonial-author { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid); }
+  .testimonial-author span { color: var(--gold); }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--black); color: white; }
+  #contact .section-title { color: white; }
+  .contact-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem;
+    margin-top: 3rem;
+  }
+  .contact-card {
+    border: 1px solid rgba(201,169,110,0.2);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: border-color 0.3s;
+  }
+  .contact-card:hover { border-color: var(--gold); }
+  .contact-card-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .contact-card-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .contact-card-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.8);
+  }
+  .contact-card a { color: rgba(255,255,255,0.8); text-decoration: none; }
+  .contact-card a:hover { color: var(--gold); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #050505;
+    padding: 3rem 4vw 1.5rem;
+    text-align: center;
+    border-top: 1px solid rgba(201,169,110,0.15);
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .footer-tagline { color: rgba(255,255,255,0.3); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; }
+  .footer-copy { color: rgba(255,255,255,0.2); font-size: 0.7rem; margin-top: 2rem; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 1000;
+    background: rgba(0,0,0,0.8);
+    display: none; align-items: center; justify-content: center;
+    padding: 2rem;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white;
+    max-width: 600px; width: 100%;
+    max-height: 90vh; overflow-y: auto;
+    position: relative;
+  }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: var(--black); color: white;
+    border: none; cursor: pointer;
+    width: 36px; height: 36px;
+    font-size: 1.2rem;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 10;
+  }
+  .modal-img {
+    aspect-ratio: 4/3;
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 6rem;
+    overflow: hidden;
+  }
+  .modal-img img { width: 100%; height: 100%; object-fit: cover; }
+  .modal-body { padding: 2rem; }
+  .modal-cat { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); }
+  .modal-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; margin: 0.5rem 0;
+  }
+  .modal-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; color: var(--gold); margin-bottom: 1rem;
+  }
+  .modal-desc { color: var(--mid); line-height: 1.8; font-size: 0.9rem; margin-bottom: 1.5rem; }
+  .modal-details { margin-bottom: 1.5rem; }
+  .modal-detail {
+    display: flex; gap: 0.75rem;
+    font-size: 0.8rem; color: var(--charcoal);
+    margin-bottom: 0.5rem;
+  }
+  .modal-detail strong { color: var(--black); min-width: 80px; }
+  .modal-btn { width: 100%; }
+
+  /* ── SUCCESS TOAST ── */
+  .toast {
+    position: fixed; bottom: 2rem; right: 2rem;
+    background: var(--black);
+    color: var(--gold);
+    padding: 1rem 1.5rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    border-left: 3px solid var(--gold);
+    z-index: 9999;
+    transform: translateX(200%);
+    transition: transform 0.4s;
+  }
+  .toast.show { transform: translateX(0); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    .hero-content { grid-template-columns: 1fr; }
+    .hero-visual { margin-top: 2rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-visual { height: 300px; margin-bottom: 2rem; }
+    .payment-grid { grid-template-columns: 1fr; }
+    .order-grid { grid-template-columns: 1fr; }
+    .order-summary { position: static; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item:first-child { grid-row: span 1; }
+    .insta-grid { grid-template-columns: repeat(3, 1fr); }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    nav { padding: 1rem 4vw; }
+  }
+
+  @media (max-width: 500px) {
+    section { padding: 4rem 5vw; }
+    .form-row { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .insta-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">Classy Collection</div>
+  <div class="loader-line"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ Added to cart</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Classy <span>Collection</span></a>
+  <ul class="nav-links">
+    <li><a href="#products">Collection</a></li>
+    <li><a href="#how-to-order">How to Order</a></li>
+    <li><a href="#payment">Payment</a></li>
+    <li><a href="#order">Order Now</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cart" onclick="scrollToOrder()">
+    🛍 Cart
+    <span class="cart-count" id="cartCount">0</span>
+  </button>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-tag">✦ Kathmandu, Nepal ✦</div>
+      <h1 class="hero-h1">
+        Elegance
+        <em>Redefined</em>
+      </h1>
+      <p class="hero-sub">Discover handpicked sarees, kurtas, and ethnic wear curated by Anju — where every piece tells a story of grace and tradition.</p>
+      <div class="hero-btns">
+        <a href="#products" class="btn-gold">Shop Collection</a>
+        <a href="#how-to-order" class="btn-outline">How to Order</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-icon">👗</div>
+        <div class="hero-card-title">Classy Collection</div>
+        <div class="hero-card-sub">by Anju</div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-num">500+</span>
+            <span class="hero-stat-label">Happy Clients</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">100+</span>
+            <span class="hero-stat-label">Designs</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">🇳🇵</span>
+            <span class="hero-stat-label">All Nepal</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span>Sarees</span><span class="marquee-dot"></span>
+    <span>Kurta Sets</span><span class="marquee-dot"></span>
+    <span>Ethnic Wear</span><span class="marquee-dot"></span>
+    <span>Lehengas</span><span class="marquee-dot"></span>
+    <span>Party Wear</span><span class="marquee-dot"></span>
+    <span>Daily Wear</span><span class="marquee-dot"></span>
+    <span>Accessories</span><span class="marquee-dot"></span>
+    <span>All Nepal Delivery</span><span class="marquee-dot"></span>
+    <span>eSewa Payment</span><span class="marquee-dot"></span>
+    <span>Sarees</span><span class="marquee-dot"></span>
+    <span>Kurta Sets</span><span class="marquee-dot"></span>
+    <span>Ethnic Wear</span><span class="marquee-dot"></span>
+    <span>Lehengas</span><span class="marquee-dot"></span>
+    <span>Party Wear</span><span class="marquee-dot"></span>
+    <span>Daily Wear</span><span class="marquee-dot"></span>
+    <span>Accessories</span><span class="marquee-dot"></span>
+    <span>All Nepal Delivery</span><span class="marquee-dot"></span>
+    <span>eSewa Payment</span><span class="marquee-dot"></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="max-w">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-box about-box-1">
+          <div class="about-box-icon">✨</div>
+          <div class="about-box-text">Curated with Love</div>
+          <div class="about-box-sub">Every piece hand selected</div>
+        </div>
+        <div class="about-box about-box-2">
+          <div class="about-box-icon">🌸</div>
+          <div class="about-box-text" style="color:var(--black)">Authentic Quality</div>
+          <div class="about-box-sub" style="color:rgba(0,0,0,0.6)">Premium fabrics & craftsmanship</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label">About the Brand</div>
+        <h2 class="section-title">Fashion That <em>Speaks</em></h2>
+        <p class="about-desc">Classy Collection by Anju is a passionate celebration of Nepali women's fashion. We bring you the finest ethnic wear — from timeless sarees to contemporary kurta sets — carefully curated to make every woman feel extraordinary.</p>
+        <p class="about-desc">Based in Nepal with delivery across the country, we make luxury fashion accessible to all. Every item is personally selected by Anju for quality, elegance, and value.</p>
+        <ul class="about-features">
+          <li>Premium Quality Fabrics</li>
+          <li>All Nepal Delivery</li>
+          <li>Handpicked Collections</li>
+          <li>eSewa & Cash Payments</li>
+          <li>New Arrivals Weekly</li>
+          <li>Personalized Service</li>
+        </ul>
+        <a href="#products" class="btn-gold">View Collection</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="max-w">
+    <div class="section-label">Our Collection</div>
+    <h2 class="section-title">Shop by <em>Category</em></h2>
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterProducts('all', this)">All</button>
+      <button class="filter-tab" onclick="filterProducts('saree', this)">Sarees</button>
+      <button class="filter-tab" onclick="filterProducts('kurta', this)">Kurta Sets</button>
+      <button class="filter-tab" onclick="filterProducts('lehenga', this)">Lehengas</button>
+      <button class="filter-tab" onclick="filterProducts('party', this)">Party Wear</button>
+      <button class="filter-tab" onclick="filterProducts('daily', this)">Daily Wear</button>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</section>
+
+<!-- HOW TO ORDER -->
+<section id="how-to-order">
+  <div class="max-w">
+    <div class="section-label" style="color:var(--gold)">Simple Process</div>
+    <h2 class="section-title">How to <em>Order</em></h2>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-icon">🛍️</div>
+        <div class="step-title">Browse & Choose</div>
+        <div class="step-desc">Browse our collection on this website or our Instagram page. Select the product you love.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-icon">📝</div>
+        <div class="step-title">Fill Order Form</div>
+        <div class="step-desc">Fill in the order form below with your name, address, and selected item details.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-icon">💳</div>
+        <div class="step-title">Pay via eSewa</div>
+        <div class="step-desc">Send payment via eSewa using our QR code or number. Screenshot your payment.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div class="step-icon">📸</div>
+        <div class="step-title">Send Screenshot</div>
+        <div class="step-desc">Send your payment screenshot on Instagram or WhatsApp to confirm your order.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">5</div>
+        <div class="step-icon">📦</div>
+        <div class="step-title">We Pack & Ship</div>
+        <div class="step-desc">Your order is carefully packed and dispatched. All Nepal delivery within 3–5 days.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">6</div>
+        <div class="step-icon">🌸</div>
+        <div class="step-title">Receive & Enjoy</div>
+        <div class="step-desc">Receive your beautiful outfit and look stunning. Share your look with us!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENT -->
+<section id="payment">
+  <div class="max-w">
+    <div class="section-label">Secure Payments</div>
+    <h2 class="section-title">Pay via <em>eSewa</em></h2>
+    <div class="payment-grid">
+      <div class="payment-info">
+        <h3>Easy & Secure Payment</h3>
+        <p>We accept eSewa — Nepal's most trusted digital payment platform. Simply scan the QR code or send payment to our eSewa number, then send us the screenshot to confirm your order.</p>
+        <div class="esewa-badge">
+          <span class="esewa-icon">💚</span>
+          eSewa Accepted Here
+        </div>
+        <div class="payment-details">
+          <div class="payment-row">
+            <label>eSewa Name</label>
+            <value><strong>Classy Collection by Anju</strong></value>
+          </div>
+          <div class="payment-row">
+            <label>eSewa Number</label>
+            <value><strong id="esewaNum">Contact via Instagram</strong></value>
+          </div>
+          <div class="payment-row">
+            <label>Delivery</label>
+            <value>All over Nepal</value>
+          </div>
+          <div class="payment-row">
+            <label>Delivery Time</label>
+            <value>3–5 Business Days</value>
+          </div>
+          <div class="payment-row">
+            <label>Delivery Charge</label>
+            <value>As per location</value>
+          </div>
+          <div class="payment-row">
+            <label>After Payment</label>
+            <value>Send screenshot on Instagram</value>
+          </div>
+        </div>
+      </div>
+
+      <div class="qr-section">
+        <div class="qr-title">💚 Scan to Pay via eSewa</div>
+        <p style="font-size:0.8rem;color:var(--mid)">Scan the QR code with your eSewa app</p>
+        <div class="qr-placeholder" id="qrBox">
+          <!-- QR Pattern placeholder -->
+          <div style="color:white;font-size:0.7rem;text-align:center;padding:1rem;">
+            <div style="font-size:2rem;margin-bottom:0.5rem;">📱</div>
+            eSewa QR Code<br>
+            <span style="font-size:0.6rem;opacity:0.6;">Upload your QR below</span>
+          </div>
+        </div>
+        <div class="qr-sub">Open eSewa → Scan QR → Enter amount → Pay</div>
+        
+        <div class="qr-upload-note">
+          📌 To add your real eSewa QR code: Replace the placeholder above with your actual QR image. Contact your developer or take a screenshot of your eSewa QR and add it here.
+        </div>
+
+        <div style="margin-top:1.5rem;padding:1rem;background:var(--cream);font-size:0.8rem;color:var(--charcoal);">
+          <strong>After Payment:</strong><br>
+          DM us on Instagram <a href="https://www.instagram.com/classy_collections_by_anju" style="color:#e1306c">@classy_collections_by_anju</a> with your payment screenshot ✅
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="max-w">
+    <div class="section-label" style="color:var(--gold)">Visual Showcase</div>
+    <h2 class="section-title">Our <em>Gallery</em></h2>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <span>👗</span>
+        <div class="gallery-overlay">View Collection</div>
+      </div>
+      <div class="gallery-item"><span>🌸</span><div class="gallery-overlay">Sarees</div></div>
+      <div class="gallery-item"><span>✨</span><div class="gallery-overlay">Festive Wear</div></div>
+      <div class="gallery-item"><span>💃</span><div class="gallery-overlay">Party Wear</div></div>
+      <div class="gallery-item"><span>🌺</span><div class="gallery-overlay">Ethnic Wear</div></div>
+    </div>
+    <p style="color:rgba(255,255,255,0.3);font-size:0.8rem;margin-top:1.5rem;text-align:center;">Add your product photos here to showcase your beautiful collection</p>
+  </div>
+</section>
+
+<!-- ORDER FORM -->
+<section id="order">
+  <div class="max-w">
+    <div class="section-label">Place Your Order</div>
+    <h2 class="section-title">Order <em>Now</em></h2>
+    <div class="order-grid">
+      <div class="order-summary">
+        <h3>🛍 Your Cart</h3>
+        <div class="cart-items" id="cartItems">
+          <div class="cart-empty">Your cart is empty.<br>Add items from the collection above.</div>
+        </div>
+        <div class="order-total" id="orderTotal" style="display:none">
+          <span>Total</span>
+          <span id="totalPrice">Rs. 0</span>
+        </div>
+        <div style="margin-top:1.5rem;padding:1rem;background:rgba(201,169,110,0.08);border:1px solid rgba(201,169,110,0.2);font-size:0.75rem;color:rgba(255,255,255,0.5);line-height:1.7;">
+          <strong style="color:var(--gold)">📌 Important:</strong><br>
+          After placing your order, please pay via eSewa and send us the payment screenshot on Instagram to confirm.
+        </div>
+      </div>
+      <div class="order-form">
+        <div class="form-section-title">Personal Information</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="fname" placeholder="Your full name" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" id="fphone" placeholder="98XXXXXXXX" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Delivery Address *</label>
+          <input type="text" id="faddress" placeholder="Your full address (District, City, Tole)" required>
+        </div>
+        <div class="form-group">
+          <label>Province</label>
+          <select id="fprovince">
+            <option value="">Select Province</option>
+            <option>Koshi Province</option>
+            <option>Madhesh Province</option>
+            <option>Bagmati Province</option>
+            <option>Gandaki Province</option>
+            <option>Lumbini Province</option>
+            <option>Karnali Province</option>
+            <option>Sudurpashchim Province</option>
+          </select>
+        </div>
+        <div class="form-section-title" style="margin-top:2rem;">Product Details</div>
+        <div class="form-group">
+          <label>Product Name / Item *</label>
+          <input type="text" id="fproduct" placeholder="Name the item you want to order" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Size / Measurement</label>
+            <input type="text" id="fsize" placeholder="e.g. M, L, XL or custom">
+          </div>
+          <div class="form-group">
+            <label>Color Preference</label>
+            <input type="text" id="fcolor" placeholder="e.g. Red, Blue, as shown">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Quantity</label>
+          <select id="fqty">
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Special Requests</label>
+          <textarea id="fnotes" placeholder="Any special instructions, customization requests, or questions..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Payment Method</label>
+          <select id="fpayment">
+            <option value="esewa">eSewa (Recommended)</option>
+            <option value="cod">Cash on Delivery (if available)</option>
+          </select>
+        </div>
+        <button class="btn-gold submit-btn" onclick="submitOrder()">
+          ✦ Place My Order ✦
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section id="instagram">
+  <div class="max-w">
+    <div class="section-label">Follow Us</div>
+    <h2 class="section-title">On <em>Instagram</em></h2>
+    <p style="color:var(--mid);max-width:500px;margin:0 auto 2rem;font-size:0.9rem;line-height:1.7;">Follow us on Instagram for new arrivals, reels, and styling inspiration. DM us to place custom orders!</p>
+    <div class="insta-grid" id="instaGrid">
+      <div class="insta-item">👗</div>
+      <div class="insta-item">🌸</div>
+      <div class="insta-item">💃</div>
+      <div class="insta-item">✨</div>
+      <div class="insta-item">🌺</div>
+      <div class="insta-item">👑</div>
+    </div>
+    <a href="https://www.instagram.com/classy_collections_by_anju" target="_blank" class="insta-handle">
+      📸 &nbsp; @classy_collections_by_anju &nbsp; — &nbsp; Follow on Instagram
+    </a>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="max-w">
+    <div class="section-label">What Customers Say</div>
+    <h2 class="section-title">Happy <em>Clients</em></h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"I ordered a beautiful saree for Dashain and it arrived perfectly packed. The fabric quality is amazing and exactly as shown. Will definitely order again!"</p>
+        <div class="testimonial-author">Sunita Sharma — <span>Kathmandu</span></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Anju didi's collection is so classy! I got a kurta set for my sister's wedding and everyone complimented it. The eSewa payment was so easy and delivery was fast!"</p>
+        <div class="testimonial-author">Priya Thapa — <span>Pokhara</span></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Best online ethnic wear shop in Nepal! Authentic designs, great communication, and very responsive on Instagram. Highly recommend to everyone!"</p>
+        <div class="testimonial-author">Anisha Rai — <span>Biratnagar</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="max-w">
+    <div class="section-label" style="color:var(--gold)">Get in Touch</div>
+    <h2 class="section-title">Contact <em>Us</em></h2>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-card-icon">📸</div>
+        <div class="contact-card-label">Instagram</div>
+        <div class="contact-card-value">
+          <a href="https://www.instagram.com/classy_collections_by_anju" target="_blank">@classy_collections_by_anju</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">📍</div>
+        <div class="contact-card-label">Location</div>
+        <div class="contact-card-value">Nepal 🇳🇵<br>All-Nepal Delivery</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">💚</div>
+        <div class="contact-card-label">Payment</div>
+        <div class="contact-card-value">eSewa<br>Digital Payment</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">📦</div>
+        <div class="contact-card-label">Delivery</div>
+        <div class="contact-card-value">3–5 Business Days<br>All Provinces</div>
+      </div>
+    </div>
+
+    <div style="margin-top:3rem;text-align:center;padding:2.5rem;border:1px solid rgba(201,169,110,0.2);">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold);margin-bottom:1rem;">For Orders & Inquiries</div>
+      <p style="color:rgba(255,255,255,0.5);font-size:0.9rem;line-height:1.8;margin-bottom:1.5rem;">
+        DM us on Instagram for the fastest response.<br>Send your product inquiry, order details, and payment screenshot there.
+      </p>
+      <a href="https://www.instagram.com/classy_collections_by_anju" target="_blank" class="btn-gold">
+        Message on Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Classy Collection</div>
+  <div class="footer-tagline">✦ by Anju ✦ Elegance for Every Occasion ✦</div>
+  <div style="margin-top:1.5rem;">
+    <a href="https://www.instagram.com/classy_collections_by_anju" target="_blank" style="color:var(--gold);font-size:0.8rem;text-decoration:none;letter-spacing:0.1em;">📸 @classy_collections_by_anju</a>
+  </div>
+  <div class="footer-copy">© 2025 Classy Collection by Anju · All Rights Reserved · Nepal</div>
+</footer>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <div class="modal-img" id="modalImg"></div>
+    <div class="modal-body">
+      <div class="modal-cat" id="modalCat"></div>
+      <div class="modal-name" id="modalName"></div>
+      <div class="modal-price" id="modalPrice"></div>
+      <div class="modal-desc" id="modalDesc"></div>
+      <div class="modal-details" id="modalDetails"></div>
+      <button class="btn-gold modal-btn" id="modalAddBtn">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── PRODUCTS DATA ──
+const products = [
+  {
+    id: 1, category: 'saree',
+    name: 'Silk Banarasi Saree',
+    cat: 'Sarees',
+    price: 3500,
+    emoji: '🥻',
+    badge: 'Bestseller',
+    desc: 'Luxurious pure silk Banarasi saree with intricate gold zari work. Perfect for weddings and special occasions.',
+    details: { Fabric: 'Pure Silk', Length: '6.3 meters', Occasion: 'Wedding, Festival', Includes: 'Blouse piece' }
+  },
+  {
+    id: 2, category: 'kurta',
+    name: 'Embroidered Kurta Set',
+    cat: 'Kurta Sets',
+    price: 1800,
+    emoji: '👘',
+    badge: 'New Arrival',
+    desc: 'Elegant embroidered kurta with matching palazzo pants. Comfortable and stylish for all occasions.',
+    details: { Fabric: 'Cotton Silk', Sizes: 'S, M, L, XL', Occasion: 'Daily, Party', Includes: 'Kurta + Pants' }
+  },
+  {
+    id: 3, category: 'lehenga',
+    name: 'Bridal Lehenga Set',
+    cat: 'Lehengas',
+    price: 8500,
+    emoji: '👑',
+    badge: 'Premium',
+    desc: 'Stunning bridal lehenga with heavy embroidery and stone work. Make your special day unforgettable.',
+    details: { Fabric: 'Heavy Silk', Occasion: 'Wedding, Engagement', Includes: 'Lehenga + Choli + Dupatta', Customizable: 'Yes' }
+  },
+  {
+    id: 4, category: 'party',
+    name: 'Designer Anarkali',
+    cat: 'Party Wear',
+    price: 2800,
+    emoji: '✨',
+    badge: 'Popular',
+    desc: 'Floor-length Anarkali with beautiful floral print and flared bottom. Perfect for parties and celebrations.',
+    details: { Fabric: 'Georgette', Sizes: 'S, M, L, XL', Occasion: 'Party, Festival', Color: 'Multiple options' }
+  },
+  {
+    id: 5, category: 'daily',
+    name: 'Cotton Churidar Set',
+    cat: 'Daily Wear',
+    price: 1200,
+    emoji: '🌸',
+    badge: null,
+    desc: 'Comfortable everyday cotton churidar set. Light, breathable and perfect for the Nepali climate.',
+    details: { Fabric: 'Pure Cotton', Sizes: 'S, M, L, XL, XXL', Occasion: 'Daily Wear, Office', Wash: 'Machine washable' }
+  },
+  {
+    id: 6, category: 'saree',
+    name: 'Georgette Printed Saree',
+    cat: 'Sarees',
+    price: 1900,
+    emoji: '🌺',
+    badge: 'New Arrival',
+    desc: 'Beautiful georgette saree with vibrant digital print. Lightweight and easy to drape for any occasion.',
+    details: { Fabric: 'Georgette', Length: '6 meters', Occasion: 'Party, Casual', Includes: 'Running blouse' }
+  },
+  {
+    id: 7, category: 'kurta',
+    name: 'Festive Salwar Suit',
+    cat: 'Kurta Sets',
+    price: 2200,
+    emoji: '💃',
+    badge: null,
+    desc: 'Festive salwar suit with mirror work embellishments. A celebration of traditional Nepali fashion.',
+    details: { Fabric: 'Chanderi Silk', Sizes: 'M, L, XL', Occasion: 'Festival, Puja', Includes: 'Suit + Salwar + Dupatta' }
+  },
+  {
+    id: 8, category: 'party',
+    name: 'Velvet Party Gown',
+    cat: 'Party Wear',
+    price: 4200,
+    emoji: '🌟',
+    badge: 'Premium',
+    desc: 'Luxurious velvet gown with sequin detailing. Turn heads at every party and special event.',
+    details: { Fabric: 'Premium Velvet', Sizes: 'S, M, L', Occasion: 'Party, Reception', Color: 'Maroon, Navy, Black' }
+  }
+];
+
+let cart = [];
+
+// ── RENDER PRODUCTS ──
+function renderProducts(filter = 'all') {
+  const grid = document.getElementById('productsGrid');
+  const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card" onclick="openModal(${p.id})">
+      <div class="product-img">
+        <span>${p.emoji}</span>
+        ${p.badge ? `<div class="product-badge">${p.badge}</div>` : ''}
+      </div>
+      <div class="product-info">
+        <div class="product-cat">${p.cat}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-footer">
+          <div class="product-price">Rs. ${p.price.toLocaleString()} <small>/piece</small></div>
+          <button class="add-cart-btn" onclick="event.stopPropagation();addToCart(${p.id})">+ Add</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterProducts(cat, btn) {
+  document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+// ── CART ──
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  const existing = cart.find(x => x.id === id);
+  if (existing) { existing.qty++; }
+  else { cart.push({ ...p, qty: 1 }); }
+  updateCart();
+  showToast(`✓ ${p.name} added to cart`);
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(x => x.id !== id);
+  updateCart();
+}
+
+function updateCart() {
+  const count = cart.reduce((s, x) => s + x.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  const total = cart.reduce((s, x) => s + x.price * x.qty, 0);
+  const cartItems = document.getElementById('cartItems');
+  const orderTotal = document.getElementById('orderTotal');
+
+  if (cart.length === 0) {
+    cartItems.innerHTML = '<div class="cart-empty">Your cart is empty.<br>Add items from the collection above.</div>';
+    orderTotal.style.display = 'none';
+    document.getElementById('fproduct').value = '';
+  } else {
+    cartItems.innerHTML = cart.map(x => `
+      <div class="cart-item">
+        <span>${x.emoji}</span>
+        <span class="cart-item-name">${x.name} × ${x.qty}</span>
+        <span class="cart-item-price">Rs. ${(x.price * x.qty).toLocaleString()}</span>
+        <button class="cart-item-remove" onclick="removeFromCart(${x.id})">✕</button>
+      </div>
+    `).join('');
+    orderTotal.style.display = 'flex';
+    document.getElementById('totalPrice').textContent = `Rs. ${total.toLocaleString()}`;
+    document.getElementById('fproduct').value = cart.map(x => `${x.name} (×${x.qty})`).join(', ');
+  }
+}
+
+// ── MODAL ──
+function openModal(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('modalImg').innerHTML = `<span style="font-size:6rem">${p.emoji}</span>`;
+  document.getElementById('modalCat').textContent = p.cat;
+  document.getElementById('modalName').textContent = p.name;
+  document.getElementById('modalPrice').textContent = `Rs. ${p.price.toLocaleString()}`;
+  document.getElementById('modalDesc').textContent = p.desc;
+  document.getElementById('modalDetails').innerHTML = Object.entries(p.details).map(([k,v]) =>
+    `<div class="modal-detail"><strong>${k}:</strong> ${v}</div>`
+  ).join('');
+  document.getElementById('modalAddBtn').onclick = () => { addToCart(id); closeModalDirect(); };
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── ORDER SUBMIT ──
+function submitOrder() {
+  const name = document.getElementById('fname').value.trim();
+  const phone = document.getElementById('fphone').value.trim();
+  const address = document.getElementById('faddress').value.trim();
+  const product = document.getElementById('fproduct').value.trim();
+
+  if (!name || !phone || !address || !product) {
+    alert('Please fill in all required fields (Name, Phone, Address, Product).');
+    return;
+  }
+
+  const province = document.getElementById('fprovince').value;
+  const size = document.getElementById('fsize').value;
+  const color = document.getElementById('fcolor').value;
+  const qty = document.getElementById('fqty').value;
+  const notes = document.getElementById('fnotes').value;
+  const payment = document.getElementById('fpayment').value;
+  const total = cart.reduce((s, x) => s + x.price * x.qty, 0);
+
+  const msg = `✨ New Order – Classy Collection by Anju\n\n` +
+    `👤 Name: ${name}\n📞 Phone: ${phone}\n📍 Address: ${address}${province ? ', ' + province : ''}\n\n` +
+    `🛍 Product: ${product}\n📏 Size: ${size || 'Not specified'}\n🎨 Color: ${color || 'As shown'}\n🔢 Qty: ${qty}\n` +
+    `${total > 0 ? '💰 Estimated Total: Rs. ' + total.toLocaleString() : ''}\n` +
+    `💳 Payment: ${payment === 'esewa' ? 'eSewa' : 'Cash on Delivery'}\n` +
+    `${notes ? '\n📝 Notes: ' + notes : ''}`;
+
+  const encoded = encodeURIComponent(msg);
+  const igUrl = `https://www.instagram.com/classy_collections_by_anju`;
+
+  const overlay = document.createElement('div');
+  overlay.style.cssText = `position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.9);display:flex;align-items:center;justify-content:center;padding:2rem;backdrop-filter:blur(8px)`;
+  overlay.innerHTML = `
+    <div style="background:white;max-width:500px;width:100%;padding:2.5rem;position:relative">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:#c9a96e;margin-bottom:0.5rem">Order Confirmed! 🎉</div>
+      <p style="color:#6b6b6b;font-size:0.85rem;line-height:1.7;margin-bottom:1.5rem">Your order has been received! Please complete your payment via eSewa and send the payment screenshot on Instagram to confirm.</p>
+      <div style="background:#f7f1e8;padding:1.5rem;margin-bottom:1.5rem;font-size:0.8rem;color:#2c2c2c;white-space:pre-line;line-height:1.7">${msg}</div>
+      <div style="display:flex;flex-direction:column;gap:0.75rem">
+        <a href="${igUrl}" target="_blank" style="background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:white;text-align:center;padding:0.9rem;text-decoration:none;font-size:0.8rem;letter-spacing:0.1em">📸 Message Us on Instagram</a>
+        <button onclick="this.closest('div[style]').remove()" style="border:1px solid #c9a96e;background:transparent;padding:0.75rem;cursor:pointer;font-family:Jost,sans-serif;font-size:0.75rem;letter-spacing:0.15em;color:#c9a96e">Close</button>
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+  cart = [];
+  updateCart();
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function scrollToOrder() {
+  document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ── LOADER ──
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('hide'), 1800);
+});
+
+// ── MOBILE MENU ──
+function toggleMenu() {
+  const links = document.querySelector('.nav-links');
+  if (links.style.display === 'flex') {
+    links.style.display = 'none';
+  } else {
+    links.style.cssText = `display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(10,10,10,0.98);padding:1rem 4vw;gap:1rem;border-top:1px solid rgba(201,169,110,0.2)`;
+  }
+}
+
+// ── INIT ──
+renderProducts();
+</script>
+</body>
+</html>
